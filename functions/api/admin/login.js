@@ -19,5 +19,5 @@ export async function onRequestPost({ request, env }) {
     return reply({ error: "Código ou senha incorretos." }, 401);
   }
   const token = await createSession(env.ADMIN_SESSION_SECRET);
-  return reply({ ok: true, expiresIn: 1800 }, 200, sessionCookie(token));
+  return reply({ ok: true, expiresIn: 28800 }, 200, sessionCookie(token));
 }
