@@ -29,7 +29,9 @@ jobs:
       - name: Check JavaScript files
         run: |
           node --check nutrifoto-plus.js
+          node --check nutrifoto-health.js
           node --check functions/api/analyze.js
+          node --check functions/api/coach.js
           node --check functions/_lib/admin-auth.js
           node --check functions/api/admin/login.js
           node --check functions/api/admin/logout.js
