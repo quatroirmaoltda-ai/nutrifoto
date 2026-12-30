@@ -17,7 +17,7 @@ Não coloque esses valores em arquivos do GitHub, no APK, no HTML ou em mensagen
 - Middleware que protege todo o caminho `/admin/*` e falha fechado se a configuração estiver incompleta.
 - Duas credenciais obrigatórias, verificadas apenas no servidor.
 - Cookie de sessão assinado com HMAC-SHA-256, HttpOnly, Secure e SameSite=Strict.
-- Sessão com duração máxima de 30 minutos.
+- Sessão com duração máxima de 8 horas.
 - Respostas sem cache e cabeçalhos básicos de proteção.
 - Endpoint de verificação de sessão e encerramento de sessão.
 
