@@ -1,5 +1,5 @@
 const COOKIE_NAME = "nutrifoto_admin";
-const SESSION_SECONDS = 30 * 60;
+const SESSION_SECONDS = 8 * 60 * 60;
 
 function bytesToBase64Url(bytes) {
   let binary = "";
