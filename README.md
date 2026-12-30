@@ -1,29 +1,29 @@
 # NutriFoto
 
-Aplicativo de acompanhamento alimentar com registro de refeições e análise visual assistida por IA.
+Aplicativo de acompanhamento alimentar com registro de refeições, análise visual assistida por IA e ferramentas de hábitos.
 
-## O que já está no projeto
+## Recursos da versão web (PWA)
 
-- Aplicativo Android inicial em Kotlin e Jetpack Compose.
-- Aplicação web instalável (PWA), responsiva para celular.
-- Registro de refeições, fotos e resumo de calorias/macronutrientes.
-- Meta diária de calorias configurável e gráfico de evolução dos últimos 7 dias.
-- Histórico recente, edição de refeições e backup local com exportação/importação JSON.
-- Compressão de fotos antes de armazená-las no aparelho, reduzindo o uso de espaço.
-- Análise de imagem com indicador de confiança visual por alimento e observações sobre incertezas.
-- Fluxo de análise de foto com IA Gemini: identifica alimentos, estima porções em gramas e sugere calorias e macronutrientes para revisão antes de salvar.
-- Função de servidor em `functions/api/analyze.js` para manter a chave Gemini fora do navegador.
+- Registro de refeições com foto e resumo de calorias/macronutrientes.
+- Análise de fotos com Gemini para estimar alimentos, porções e nutrientes; o usuário revisa antes de salvar.
+- Perfil nutricional com idade, altura, peso, atividade e objetivo.
+- Estimativa inicial de metabolismo e gasto energético diário para adultos (não é prescrição).
+- Metas configuráveis de calorias, água e passos.
+- Registro diário de água e passos, histórico de peso e acompanhamento opcional de janela de jejum.
+- Resumo educativo do dia com Gemini.
+- Gráfico de calorias de 7 dias, histórico recente, edição de refeições e backup JSON.
+- Dados locais no aparelho; não há sincronização entre dispositivos nem conta de usuário nesta versão.
 
-## Ativar a análise por IA
+## Ativar a IA
 
-A análise exige publicar a PWA em Cloudflare Pages e cadastrar `GEMINI_API_KEY` como Secret nas configurações do projeto. Siga o guia [DEPLOY-CLOUDFLARE.md](DEPLOY-CLOUDFLARE.md).
+A análise de refeições e o resumo do dia exigem publicar a PWA em Cloudflare Pages e cadastrar GEMINI_API_KEY como Secret. Opcionalmente, GEMINI_MODEL pode selecionar um modelo compatível. Consulte DEPLOY-CLOUDFLARE.md.
 
-**Não coloque a chave da API no código do aplicativo ou em arquivos deste repositório.**
+Nunca coloque a chave Gemini no navegador, APK, repositório ou mensagens.
 
-## Gerar APK Android
+## APK Android
 
-O GitHub Actions compila o aplicativo Android quando há alterações na pasta `app/` ou nos arquivos Gradle. Acesse a aba **Actions**, abra a execução concluída e baixe o artefato `NutriFoto-debug`.
+O APK atual é uma versão nativa inicial. Os novos recursos de perfil/água/passos/peso/coach desta atualização são implementados primeiro na PWA; ainda precisam ser portados e testados no Android nativo.
 
-## Observação nutricional
+## Nota importante
 
-Os valores calculados a partir de uma fotografia são estimativas, não medições. Peso real, óleo, molhos e ingredientes ocultos podem alterar o resultado. O usuário deve revisar as sugestões antes de registrar a refeição.
+Estimativas feitas por fotografia e cálculos gerais não substituem avaliação individual. O NutriFoto não é um dispositivo médico e não oferece diagnóstico ou prescrição.
