@@ -7,6 +7,10 @@ Aplicativo de acompanhamento alimentar com registro de refeições e análise vi
 - Aplicativo Android inicial em Kotlin e Jetpack Compose.
 - Aplicação web instalável (PWA), responsiva para celular.
 - Registro de refeições, fotos e resumo de calorias/macronutrientes.
+- Meta diária de calorias configurável e gráfico de evolução dos últimos 7 dias.
+- Histórico recente, edição de refeições e backup local com exportação/importação JSON.
+- Compressão de fotos antes de armazená-las no aparelho, reduzindo o uso de espaço.
+- Análise de imagem com indicador de confiança visual por alimento e observações sobre incertezas.
 - Fluxo de análise de foto com IA Gemini: identifica alimentos, estima porções em gramas e sugere calorias e macronutrientes para revisão antes de salvar.
 - Função de servidor em `functions/api/analyze.js` para manter a chave Gemini fora do navegador.
 
