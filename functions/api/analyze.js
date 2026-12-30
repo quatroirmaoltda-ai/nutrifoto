@@ -53,7 +53,8 @@ export async function onRequestPost({ request, env }) {
       "calories": 180,
       "protein": 5,
       "carbs": 32,
-      "fat": 3
+      "fat": 3,
+      "confidence": 85
     }
   ],
   "notes": "observações curtas sobre incerteza da estimativa"
@@ -62,7 +63,8 @@ Regras:
 - Identifique somente alimentos visíveis; não invente ingredientes que não possam ser vistos.
 - Estime a porção com cautela em gramas e use valores nutricionais médios plausíveis.
 - Separe os alimentos quando for possível distingui-los.
-- Valores numéricos não negativos; calorias em kcal e macronutrientes em gramas.\n- Inclua confidence de 0 a 100 para cada alimento, refletindo apenas a confiança visual da identificação, não a precisão nutricional.
+- Valores numéricos não negativos; calorias em kcal e macronutrientes em gramas.
+- Inclua confidence de 0 a 100 para cada alimento, refletindo a confiança visual da identificação, não a precisão nutricional.\n- Inclua confidence de 0 a 100 para cada alimento, refletindo apenas a confiança visual da identificação, não a precisão nutricional.
 - Se não conseguir identificar comida, retorne items como lista vazia e explique em notes.
 - Não dê diagnóstico, prescrição ou julgamento sobre a pessoa.
 - Uma foto não permite saber o peso exato, óleo, açúcar ou ingredientes escondidos; deixe isso claro em notes.
@@ -113,7 +115,8 @@ Regras:
       calories: Math.max(0, Number(item.calories) || 0),
       protein: Math.max(0, Number(item.protein) || 0),
       carbs: Math.max(0, Number(item.carbs) || 0),
-      fat: Math.max(0, Number(item.fat) || 0)
+      fat: Math.max(0, Number(item.fat) || 0),
+      confidence: Math.min(100, Math.max(0, Number(item.confidence) || 0))
     }));
 
     const totals = items.reduce((sum, item) => ({
