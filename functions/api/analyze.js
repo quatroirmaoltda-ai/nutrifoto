@@ -62,7 +62,7 @@ Regras:
 - Identifique somente alimentos visíveis; não invente ingredientes que não possam ser vistos.
 - Estime a porção com cautela em gramas e use valores nutricionais médios plausíveis.
 - Separe os alimentos quando for possível distingui-los.
-- Valores numéricos não negativos; calorias em kcal e macronutrientes em gramas.
+- Valores numéricos não negativos; calorias em kcal e macronutrientes em gramas.\n- Inclua confidence de 0 a 100 para cada alimento, refletindo apenas a confiança visual da identificação, não a precisão nutricional.
 - Se não conseguir identificar comida, retorne items como lista vazia e explique em notes.
 - Não dê diagnóstico, prescrição ou julgamento sobre a pessoa.
 - Uma foto não permite saber o peso exato, óleo, açúcar ou ingredientes escondidos; deixe isso claro em notes.
