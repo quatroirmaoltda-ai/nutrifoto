@@ -3,7 +3,18 @@ name: Build NutriFoto APK
 on:
   push:
     branches: [ "main" ]
+    paths:
+      - "app/**"
+      - "build.gradle.kts"
+      - "settings.gradle.kts"
+      - "gradle.properties"
+      - "gradle/**"
+      - ".github/workflows/build-apk.yml"
   workflow_dispatch:
+
+concurrency:
+  group: nutrifoto-android-build
+  cancel-in-progress: true
 
 jobs:
   build:
