@@ -1,16 +1,25 @@
 # NutriFoto
 
-Aplicativo Android para registrar refeições e acompanhar a alimentação.
+Aplicativo de acompanhamento alimentar com registro de refeições e análise visual assistida por IA.
 
-## Primeira versão
+## O que já está no projeto
 
-- Interface inicial em português.
-- Seleção de foto da refeição.
-- Área de resumo diário de calorias e macronutrientes.
-- Workflow do GitHub Actions para compilar e disponibilizar o APK de teste.
+- Aplicativo Android inicial em Kotlin e Jetpack Compose.
+- Aplicação web instalável (PWA), responsiva para celular.
+- Registro de refeições, fotos e resumo de calorias/macronutrientes.
+- Fluxo de análise de foto com IA Gemini: identifica alimentos, estima porções em gramas e sugere calorias e macronutrientes para revisão antes de salvar.
+- Função de servidor em `functions/api/analyze.js` para manter a chave Gemini fora do navegador.
 
-## Gerar o APK
+## Ativar a análise por IA
 
-Cada envio para a branch `main` inicia a compilação em **Actions**. Quando terminar, abra a execução mais recente e baixe o artefato **NutriFoto-debug**.
+A análise exige publicar a PWA em Cloudflare Pages e cadastrar `GEMINI_API_KEY` como Secret nas configurações do projeto. Siga o guia [DEPLOY-CLOUDFLARE.md](DEPLOY-CLOUDFLARE.md).
 
-> Nesta versão inicial, a foto é selecionada no aparelho, mas o reconhecimento automático dos alimentos e o cálculo nutricional por IA ainda não estão conectados. Essa será uma próxima etapa.
+**Não coloque a chave da API no código do aplicativo ou em arquivos deste repositório.**
+
+## Gerar APK Android
+
+O GitHub Actions compila o aplicativo Android quando há alterações na pasta `app/` ou nos arquivos Gradle. Acesse a aba **Actions**, abra a execução concluída e baixe o artefato `NutriFoto-debug`.
+
+## Observação nutricional
+
+Os valores calculados a partir de uma fotografia são estimativas, não medições. Peso real, óleo, molhos e ingredientes ocultos podem alterar o resultado. O usuário deve revisar as sugestões antes de registrar a refeição.
