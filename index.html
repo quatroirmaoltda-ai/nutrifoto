@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#176b4d"><meta name="description" content="Registre suas refeições e acompanhe sua alimentação com NutriFoto.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.svg">
+<title>NutriFoto</title>
+<style>
+:root{--green:#176b4d;--deep:#104b37;--mint:#e4f2e9;--bg:#f4f7f4;--ink:#17231e;--muted:#718078;--line:#e4ebe5;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,var(--deep),#23845d);color:#fff;padding:24px 20px 30px;border-radius:0 0 28px 28px}
+.wrap{max-width:760px;margin:auto} .top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:25px;font-weight:850;letter-spacing:-.7px}.tag{font-size:13px;color:#d8eee1;margin-top:3px}.leaf{width:44px;height:44px;border-radius:15px;background:#ffffff22;display:grid;place-items:center;font-size:25px}
+main{max-width:760px;margin:-10px auto 90px;padding:0 16px}.date{font-size:13px;color:#d8eee1;margin-top:20px}.greeting{font-size:22px;font-weight:750;margin:8px 0 3px}.sub{font-size:14px;color:#e0f0e6}
+.card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:16px;box-shadow:0 5px 18px #163b2510}.section-title{font-weight:750;font-size:17px;margin:0 0 14px}.calbox{background:var(--green);color:#fff;border-radius:18px;padding:18px}.calbox small{color:#d5eadf}.calnum{font-size:36px;font-weight:850;letter-spacing:-1px;margin:2px 0}.goal{font-size:12px;color:#d5eadf}.bar{height:8px;background:#ffffff35;border-radius:10px;margin-top:13px;overflow:hidden}.bar span{height:100%;display:block;background:#b7edca;width:0%}
+.macros{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}.macro{background:#f7faf7;border:1px solid var(--line);padding:12px 10px;border-radius:14px}.macro b{display:block;font-size:19px}.macro span{font-size:12px;color:var(--muted)}
+button,.filebtn{border:0;border-radius:13px;padding:13px 16px;font-weight:700;font-size:14px;cursor:pointer}.primary{background:var(--green);color:#fff;width:100%}.secondary{background:var(--mint);color:var(--deep);width:100%}.row{display:flex;gap:9px}.row>*{flex:1}
+label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}input{width:100%;border:1px solid #dce5dd;border-radius:11px;padding:12px;font:inherit;background:#fff;color:var(--ink)}input[type=file]{display:none}.preview{width:100%;max-height:230px;object-fit:cover;border-radius:14px;margin-top:12px;display:none}.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.meal{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.meal:last-child{border:0}.thumb{width:58px;height:58px;border-radius:13px;object-fit:cover;background:var(--mint)}.mealinfo{min-width:0;flex:1}.mealinfo b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mealinfo small{color:var(--muted)}.kcal{font-weight:800;color:var(--green);white-space:nowrap}.delete{padding:7px 9px;background:#fff0f0;color:#a33;border-radius:9px}.empty{text-align:center;color:var(--muted);font-size:14px;padding:18px 0}.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}.install{display:none;margin-top:14px}.foot{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+@media(min-width:600px){header{padding:28px 28px 36px}main{padding:0 24px}.card{padding:22px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="top"><div><div class="brand">NutriFoto</div><div class="tag">Sua alimentação em foco</div></div><div class="leaf">🥑</div></div><div class="date" id="today"></div><div class="greeting">Pequenas escolhas, grandes resultados.</div><div class="sub">Registre suas refeições e acompanhe seu dia.</div></div></header>
+<main>
+<section class="card"><div class="section-title">Resumo de hoje</div><div class="calbox"><small>Calorias consumidas</small><div class="calnum"><span id="total">0</span> <small>kcal</small></div><div class="goal">Meta diária: <span id="goalText">2.000</span> kcal</div><div class="bar"><span id="progress"></span></div></div>
+<div class="macros"><div class="macro"><b id="proteinTotal">0 g</b><span>Proteínas</span></div><div class="macro"><b id="carbTotal">0 g</b><span>Carboidratos</span></div><div class="macro"><b id="fatTotal">0 g</b><span>Gorduras</span></div></div></section>
+<section class="card"><h2 class="section-title">Adicionar refeição</h2><label class="filebtn secondary" for="photo" style="display:block;text-align:center">📷 Tirar foto ou escolher imagem</label><input id="photo" type="file" accept="image/*" capture="environment"><img id="preview" class="preview" alt="Prévia da refeição">
+<label for="food">Nome da refeição</label><input id="food" placeholder="Ex.: arroz, feijão, frango e salada">
+<div class="fields"><div><label for="cal">Calorias (kcal)</label><input id="cal" type="number" min="0" placeholder="Ex.: 550"></div><div><label for="protein">Proteínas (g)</label><input id="protein" type="number" min="0" placeholder="Ex.: 35"></div><div><label for="carbs">Carboidratos (g)</label><input id="carbs" type="number" min="0" placeholder="Ex.: 60"></div><div><label for="fat">Gorduras (g)</label><input id="fat" type="number" min="0" placeholder="Ex.: 18"></div></div>
+<button class="primary" id="add" style="margin-top:16px">Salvar refeição</button><p class="note">Nesta versão inicial, preencha os valores nutricionais manualmente. A análise automática da foto por inteligência artificial ainda será conectada. Seus registros ficam salvos neste aparelho.</p>
+</section>
+<section class="card"><h2 class="section-title">Refeições de hoje</h2><div id="meals" class="empty">Você ainda não registrou refeições hoje.</div></section>
+<button class="secondary install" id="install">Instalar NutriFoto no celular</button>
+<div class="foot">NutriFoto · Cuide de você, uma refeição por vez.</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);let photoData="";let meals=JSON.parse(localStorage.getItem("nutrifoto-meals")||"[]");
+const todayKey=()=>new Date().toLocaleDateString("en-CA");const today=new Date();$("today").textContent=today.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+$("photo").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{photoData=reader.result;$("preview").src=photoData;$("preview").style.display="block"};reader.readAsDataURL(f)});
+function render(){const list=meals.filter(m=>m.day===todayKey());const sum=k=>list.reduce((a,m)=>a+(Number(m[k])||0),0);$("total").textContent=sum("cal").toLocaleString("pt-BR");$("proteinTotal").textContent=sum("protein")+" g";$("carbTotal").textContent=sum("carbs")+" g";$("fatTotal").textContent=sum("fat")+" g";$("progress").style.width=Math.min(100,sum("cal")/2000*100)+"%";$("meals").className=list.length?"":"empty";$("meals").innerHTML=list.length?list.slice().reverse().map(m=>'<div class="meal">'+(m.photo?'<img class="thumb" src="'+m.photo+'" alt="">':'<div class="thumb" style="display:grid;place-items:center;font-size:25px">🍽️</div>')+'<div class="mealinfo"><b>'+escapeHtml(m.food)+'</b><small>'+m.cal+' kcal · P '+m.protein+'g · C '+m.carbs+'g · G '+m.fat+'g</small></div><span class="kcal">'+m.cal+' kcal</span><button class="delete" onclick="removeMeal(\''+m.id+'\')">×</button></div>').join(""):"Você ainda não registrou refeições hoje.";localStorage.setItem("nutrifoto-meals",JSON.stringify(meals))}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("add").onclick=()=>{const food=$("food").value.trim(),cal=Number($("cal").value);if(!food||!Number.isFinite(cal)||cal<0){alert("Informe o nome da refeição e as calorias.");return}meals.push({id:Date.now().toString(),day:todayKey(),food,cal,protein:Number($("protein").value)||0,carbs:Number($("carbs").value)||0,fat:Number($("fat").value)||0,photo:photoData});["food","cal","protein","carbs","fat"].forEach(id=>$(id).value="");$("photo").value="";$("preview").style.display="none";photoData="";render()};
+window.removeMeal=id=>{meals=meals.filter(m=>m.id!==id);render()};render();
+let deferred;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("install").style.display="block"});$("install").onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null};
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
