@@ -46,5 +46,5 @@ window.removeMeal=id=>{meals=meals.filter(m=>m.id!==id);render()};render();
 let deferred;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("install").style.display="block"});$("install").onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null};
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script>
-<script src="./nutrifoto-plus.js?v=profilefix3"></script>\n<script src="./nutrifoto-health.js?v=profilefix5"></script>
+<script src="./nutrifoto-plus.js?v=profilefix3"></script>\n<script src="./nutrifoto-health.js?v=profilefix6"></script>
 </body></html>
