@@ -1,8 +1,8 @@
 package com.nutrifoto.app
 
 import android.annotation.SuppressLint
+import android.app.AlertDialog
 import android.content.ContentValues
-import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.provider.MediaStore
@@ -26,15 +26,21 @@ class MainActivity : ComponentActivity() {
     private var pendingCameraUri: Uri? = null
     private var appWebView: WebView? = null
 
-    private val imageChooser = registerForActivityResult(
-        ActivityResultContracts.StartActivityForResult()
-    ) { result ->
-        val chosen = if (result.resultCode == RESULT_OK) {
-            result.data?.data ?: pendingCameraUri
-        } else null
-        fileChooserCallback?.onReceiveValue(chosen?.let { arrayOf(it) })
-        fileChooserCallback = null
-        if (chosen == null) pendingCameraUri = null
+    private val galleryPicker = registerForActivityResult(
+        ActivityResultContracts.GetContent()
+    ) { uri ->
+        deliverImage(uri)
+    }
+
+    private val cameraCapture = registerForActivityResult(
+        ActivityResultContracts.TakePicture()
+    ) { saved ->
+        val uri = if (saved) pendingCameraUri else null
+        if (!saved) pendingCameraUri?.let {
+            runCatching { contentResolver.delete(it, null, null) }
+        }
+        pendingCameraUri = null
+        deliverImage(uri)
     }
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -43,38 +49,54 @@ class MainActivity : ComponentActivity() {
         setContent {
             NutriFotoWebApp(
                 onWebViewReady = { webView -> appWebView = webView },
-                onChooseImage = { callback -> openImageChooser(callback) }
+                onChooseImage = { callback -> openImageOptions(callback) }
             )
         }
     }
 
-    private fun openImageChooser(callback: ValueCallback<Array<Uri>>) {
+    private fun deliverImage(uri: Uri?) {
+        fileChooserCallback?.onReceiveValue(uri?.let { arrayOf(it) })
+        fileChooserCallback = null
+    }
+
+    private fun openImageOptions(callback: ValueCallback<Array<Uri>>) {
         fileChooserCallback?.onReceiveValue(null)
         fileChooserCallback = callback
 
-        val galleryIntent = Intent(Intent.ACTION_GET_CONTENT).apply {
-            addCategory(Intent.CATEGORY_OPENABLE)
-            type = "image/*"
-        }
+        AlertDialog.Builder(this)
+            .setTitle("Adicionar foto da refeição")
+            .setItems(arrayOf("📷 Tirar foto com a câmera", "🖼️ Escolher da galeria")) { dialog, which ->
+                dialog.dismiss()
+                when (which) {
+                    0 -> takePhoto()
+                    1 -> galleryPicker.launch("image/*")
+                    else -> deliverImage(null)
+                }
+            }
+            .setOnCancelListener { deliverImage(null) }
+            .show()
+    }
 
-        val cameraIntent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
-        pendingCameraUri = contentResolver.insert(
+    private fun takePhoto() {
+        val uri = contentResolver.insert(
             MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
             ContentValues().apply {
                 put(MediaStore.Images.Media.DISPLAY_NAME, "NutriFoto_${System.currentTimeMillis()}.jpg")
                 put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
             }
         )
-        pendingCameraUri?.let { uri ->
-            cameraIntent.putExtra(MediaStore.EXTRA_OUTPUT, uri)
-            cameraIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+
+        if (uri == null) {
+            deliverImage(null)
+            AlertDialog.Builder(this)
+                .setMessage("Não foi possível preparar o armazenamento da foto. Verifique o espaço disponível e tente novamente.")
+                .setPositiveButton("OK", null)
+                .show()
+            return
         }
 
-        val chooser = Intent.createChooser(galleryIntent, "Tirar foto ou escolher imagem")
-        if (pendingCameraUri != null) {
-            chooser.putExtra(Intent.EXTRA_INITIAL_INTENTS, arrayOf(cameraIntent))
-        }
-        imageChooser.launch(chooser)
+        pendingCameraUri = uri
+        cameraCapture.launch(uri)
     }
 
     override fun onBackPressed() {
