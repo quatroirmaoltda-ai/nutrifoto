@@ -18,7 +18,7 @@ label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}input{width
 @media(min-width:600px){header{padding:28px 28px 36px}main{padding:0 24px}.card{padding:22px}}
 </style>
 <link rel="stylesheet" href="./nutrifoto-plus.css">
-<link rel="stylesheet" href="./nutrifoto-health.css?v=profilefix3">\n</head>
+<link rel="stylesheet" href="./nutrifoto-health.css?v=profilefix5">\n</head>
 <body>
 <header><div class="wrap"><div class="top"><div><div class="brand">NutriFoto</div><div class="tag">Sua alimentação em foco</div></div><div class="leaf">🥑</div></div><div class="date" id="today"></div><div class="greeting">Pequenas escolhas, grandes resultados.</div><div class="sub">Registre suas refeições e acompanhe seu dia.</div></div></header>
 <main>
@@ -46,5 +46,5 @@ window.removeMeal=id=>{meals=meals.filter(m=>m.id!==id);render()};render();
 let deferred;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("install").style.display="block"});$("install").onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null};
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script>
-<script src="./nutrifoto-plus.js?v=profilefix3"></script>\n<script src="./nutrifoto-health.js?v=profilefix4"></script>
+<script src="./nutrifoto-plus.js?v=profilefix3"></script>\n<script src="./nutrifoto-health.js?v=profilefix5"></script>
 </body></html>
